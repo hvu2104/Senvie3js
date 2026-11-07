@@ -20,7 +20,7 @@ revoke all on public.players from anon, authenticated;
 
 -- Game constants. Keep in sync with questions.js (MAX_SCORE, POINTS.referral), backend.js (MIN_TIME_MS) and config.js.
 create or replace function public._cfg(k text) returns text language sql immutable as $$
-  select case k when 'max_score' then '1300' when 'per_referral' then '5'
+  select case k when 'max_score' then '2000' when 'per_referral' then '5'
                 when 'min_time_ms' then '60000'
                 when 'referral_credit' then 'finish'   -- 'finish' or 'register'
          end $$;
